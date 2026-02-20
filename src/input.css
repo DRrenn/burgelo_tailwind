@@ -1,0 +1,660 @@
+@import "tailwindcss";
+
+html, body { margin: 0; padding: 0; overflow-x: hidden; }
+@theme {
+  --color-primary: #ffa700;
+  --color-dark: #2b2b2b;
+  --color-light: #ffffff;
+  --color-mid:#00000067;
+  --color-midlight:#F7F6F9;
+  --color-custom-paragraph:  #00000067;
+
+  --breakpoint-mobile: 480px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-laptop: 1024px;
+  --breakpoint-desktop: 1280px;
+}
+
+.header {
+  @apply fixed w-full top-0 left-0 p-[1rem] bg-light z-[999] shadow-md;
+}
+
+.header__wrapper {
+  @apply flex items-center justify-between
+          tablet:px-[7rem]
+          laptop:px-[10rem];
+}
+
+.branding h3{
+  @apply hidden;
+}
+
+.header__nav {
+  @apply bg-dark absolute right-[-100rem] top-[6.3rem] w-full h-[calc(110vh_-_103px)];
+}
+
+.header__nav.open{
+  @apply right-0;
+}
+
+.header__nav ul{
+  @apply text-center flex flex-col gap-[2rem] pt-[6rem] top-0;
+}
+
+.header__nav ul li a{
+  @apply text-[1rem] text-light; 
+}
+
+.header__nav ul li a .arrow{
+  @apply hidden;
+}
+
+.header__nav ul li a i{
+  @apply hidden;
+}
+
+.header__nav ul li a:hover {
+  @apply text-primary;
+}
+
+.header__nav ul li a:hover i{
+  @apply text-primary;
+}
+
+.home__menu{
+  @apply hidden
+}
+
+.burgir {
+  @apply p-[7px] bg-primary rounded-[0.4rem] cursor-pointer block;
+}
+
+.burgir span{
+  @apply w-[1.5rem] h-[4px] bg-light block rounded-[5rem];
+}
+
+.burgir span:nth-child(2){
+  @apply my-[0.5rem] ;
+}
+
+.burgir.open {
+  @apply bg-transparent;
+}
+
+.burgir.open span{
+  @apply w-[2rem] h-[0.3rem] bg-dark;
+}
+
+.burgir.open span:first-child {
+  @apply translate-y-[0.8rem] rotate-55;
+}
+
+.burgir.open span:last-child {
+  @apply -translate-y-[0.8rem] -rotate-55;
+}
+
+.burgir.open span:nth-child(2) {
+  @apply opacity-0;
+}
+
+
+
+
+//banner
+.banner {
+  @apply pt-40 p-0;
+}
+
+.banner .container {
+  @apply w-screen max-w-none
+         bg-[url(/dist/img/banner.png)]
+         h-125
+         bg-cover
+         bg-no-repeat
+         bg-center
+         flex
+         items-center
+         p-2
+         bg-primary
+         mt-20
+         laptop:px-[10rem]
+         tablet:px-[7rem];
+         
+}
+
+
+.banner img{
+  @apply w-[17rem]
+}
+
+.banner__text {
+  @apply flex flex-col w-fit max-w-[18rem] text-light p-0;
+}
+
+.banner__text h2 {
+  @apply font-[450] tracking-[5px] text-[3rem]
+}
+
+.banner__text p {
+    @apply leading-normal;
+}
+
+.banner__text a {
+    @apply w-[18rem] text-[1.4rem] tracking-[0.2rem] mt-8;
+  }
+
+.banner__text a:hover{
+  @apply text-primary bg-light
+}
+
+.banner__text .btn{
+  @apply inline-block px-[1px] py-[10px] bg-transparent rounded-[5rem] border-[1px] border-solid border-transparent text-[1rem] text-center w-[12rem]
+}
+
+.banner__text .btn.bg--primary{
+  @apply bg-primary text-light
+}
+
+.banner__text .btn:hover {
+  @apply bg-light text-primary
+}
+
+
+
+//Menu
+.menu__summary {
+ @apply flex flex-col items-center;
+}
+.menu__summary .menu__summary__wrapper {
+  @apply flex flex-col gap-6;
+}
+
+
+
+@media (min-width: 768px) {
+  .menu__summary .menu__summary__wrapper {
+    @apply grid grid-cols-3 gap-6;
+  }
+}
+
+.menu__summary__card {
+  @apply w-full flex flex-col justify-start py-[2rem] px-0;
+}
+
+
+
+
+
+@media (min-width: 768px) {
+
+  
+  .menu__summary__card:nth-child(odd) .card__text {
+    @apply order-1;
+  }
+
+  .menu__summary__card:nth-child(odd) img {
+    @apply order-2;
+  }
+
+ 
+  .menu__summary__card:nth-child(even) img {
+    @apply order-1;
+  }
+
+  .menu__summary__card:nth-child(even) .card__text {
+    @apply order-2;
+  }
+}
+
+
+.menu__summary .card__text{
+  @apply flex flex-col gap-[2.5rem];
+}
+
+.menu__summary .price{
+  @apply flex flex-row items-end;
+}
+
+.menu__summary .price, h3{
+  @apply font-[380] tracking-[380]
+}
+
+.menu__summary .price h1{
+  @apply text-[2rem] ml-[0.6rem] -translate-y-[15px]
+}
+
+.menu__summary .price .yellow, h1{
+  @apply font-[400] text-primary
+}
+
+.menu__summary .food-name{
+  @apply flex flex-col gap-[1rem]
+}
+
+.menu__summary .food-name h2,h1{
+  @apply font-[400] text-[1rem] p-0 leading-1 tracking-[0.3rem]
+ }
+
+.menu__summary .food-name h1{
+  @apply font-[450] text-[3rem] text-dark
+}
+
+.menu__summary .card__text p{
+  @apply tracking-[0.2rem] text-mid text-[14px]
+}
+
+.menu__summary .card__text a{
+  @apply inline-grid items-center justify-center text-center text-[20px] p-0 w-[2.8rem] h-[2.8rem];
+}
+
+
+
+.menu__summary .menu__summary__card img{
+  @apply p-[2rem] block w-full;
+}
+
+.menu__summary .btn{
+  @apply inline-block px-[1px] py-[10px] bg-transparent rounded-[5rem] border-[1px] border-solid border-transparent text-[1rem] text-center w-[12rem]
+}
+
+.menu__summary .btn.bg--primary{
+  @apply bg-primary text-light
+}
+
+.menu__summary .btn:hover {
+  @apply bg-light text-primary
+}
+
+
+//menu
+.menu__tabs {
+  
+}
+
+/* ================= MENU SECTION ================= */
+
+.menu__tabs ul{
+  @apply flex gap-[1px] justify-center p-[10px] flex-wrap;
+}
+
+.menu__tabs .tab__nav__link{
+  @apply flex flex-col gap-[1rem] text-center min-w-[9rem] p-[1rem] tracking-[0.2rem] font-[400] cursor-pointer;
+}
+
+.menu__tabs .tab__nav__link.active{
+  @apply border-b-[3px] border-[#00000020];
+}
+
+.menu__tabs .tab__nav__link.active span{
+  @apply text-primary;
+}
+
+.menu__tabs .tab__nav__link img{
+  @apply my-0 mx-auto max-w-[3rem];
+}
+
+.menu__tabs .tab__nav__link:hover span{
+  @apply text-primary;
+}
+
+
+/* ================= MENU CONTENT ================= */
+
+.menu__content {
+  @apply block relative;
+}
+
+
+.menu__content .menu__content__item{
+  @apply hidden;
+}
+
+/* ACTIVE TAB CONTENT — RESPONSIVE GRID */
+.menu__content__item.active {
+  @apply grid gap-[2rem] py-[2rem] px-[1rem] w-full;
+  @apply grid-cols-1;      
+  @apply sm:grid-cols-2;   
+  @apply xl:grid-cols-4;  
+}
+
+
+/* ================= MENU ITEM CARD ================= */
+
+.menu__content .menu__content__item .menu__item{
+  @apply bg-light pt-[2rem] px-[1rem] pb-[2rem]
+         border border-[#00000025]
+         flex flex-col
+         transition-all duration-300
+         hover:shadow-lg hover:-translate-y-1;
+}
+
+.menu__content .menu__content__item .menu__item .img-food {
+  @apply inline-block text-center w-full;
+}
+
+.menu__content .menu__content__item .menu__item .img-food img{
+  @apply max-w-[13rem] block mx-auto;
+}
+
+.menu__content .menu__content__item .menu__item .menu__item__text {
+  @apply flex flex-col gap-[0.8rem] mt-[1rem] text-center;
+}
+
+.menu__content .menu__content__item .menu__item .name-food h4{
+  @apply text-[1.2rem] font-[500] tracking-[0.05rem];
+}
+
+.menu__content .menu__content__item .menu__item .menu__item__text h3{
+  @apply text-[1.5rem] font-[500] text-primary tracking-[0.05rem];
+}
+
+.menu__content .menu__content__item .menu__item .menu__item__text p {
+  @apply text-[12px] tracking-[0.05rem] text-mid;
+}
+
+.menu__content .menu__content__item .menu__item .menu__item__text a.btn{
+  @apply w-fit text-[12px] py-[0.6rem] px-[1.5rem]
+         flex items-center justify-center gap-[0.5rem]
+         bg-primary rounded-full text-light
+         font-[400] self-center mt-2
+         transition-all duration-300
+         hover:bg-dark;
+}
+
+.menu__content .menu__content__item .menu__item .menu__item__text a.btn i{
+  @apply inline-block;
+}
+//promo
+
+/* .promos .container {
+    @apply py-[1rem]
+}
+.promos__wrapper {
+    @apply grid grid-cols-[3] gap-4 grid-rows-[50vh_100vh_100vh]
+}
+
+.promos__wrapper .offer {
+    @apply w-full flex flex-col place-content-center text-center bg-cover 
+}
+
+.promos__wrapper .text img {
+    @apply block mx-auto
+}
+
+.promos__wrapper .offer:first-child {
+    @apply bg-[url("/dist/img/offers1.png")] leading-none
+}
+
+.promos__wrapper .offer:first-child h1 {
+    @apply text-[4rem] mx-[0.5rem] font-[400] my-[2rem] mb-[3rem] tracking-tight text-black
+}
+
+.promos__wrapper .offer:first-child h2 {
+  @apply text-[2.6rem] font-[400]
+}
+
+.promos__wrapper .offer:first-child p {
+  @apply text-mid
+}
+
+.promos__wrapper .offer:nth-child(2) {
+    @apply bg-[url("/dist/img/offers2.png")]
+}
+
+.promos__wrapper .offer:nth-child(2) .text{
+    @apply relative top-[15vh]
+}
+
+.promos__wrapper .offer:last-child {
+    @apply bg-[url("/dist/img/offers3.png")]
+}
+
+.promos__wrapper .offer:last-child .text{
+    @apply relative bottom-[20vh]
+} */
+
+ /* PROMOS SECTION */
+.promos {
+  @apply w-full;
+}
+
+.promos__wrapper {
+  @apply grid gap-4 grid-cols-1 md:grid-cols-2 auto-rows-[60vh];
+}
+
+/* General Offer Styling */
+.promos__wrapper .offer {
+  @apply w-full flex flex-col justify-center text-center bg-cover bg-center bg-no-repeat text-black;
+}
+
+
+.promos__wrapper .text img {
+  @apply block mx-auto;
+}
+
+/* ===== FIRST (TOP) OFFER ===== */
+.promos__wrapper .offer:first-child {
+  @apply md:col-span-2 bg-[url('/dist/img/offers1.png')] leading-none;
+}
+
+.promos__wrapper .offer:first-child h1 {
+  @apply text-[3rem] md:text-[4rem] font-[400] my-[2rem] mb-[3rem] tracking-tight;
+}
+
+.promos__wrapper .offer:first-child h2 {
+  @apply text-[2rem] md:text-[2.6rem] font-[400];
+}
+
+.promos__wrapper .offer:first-child p {
+  @apply text-base;
+}
+
+/* ===== SECOND OFFER (BOTTOM LEFT) ===== */
+.promos__wrapper .offer:nth-child(2) {
+  @apply bg-[url('/dist/img/offers2.png')];
+}
+
+.promos__wrapper .offer:nth-child(2) .text {
+  @apply relative md:top-[8vh];
+}
+
+/* ===== THIRD OFFER (BOTTOM RIGHT) ===== */
+.promos__wrapper .offer:last-child {
+  @apply bg-[url('/dist/img/offers3.png')];
+}
+
+.promos__wrapper .offer:last-child .text {
+  @apply relative md:bottom-[20vh];
+}
+.promos__wrapper .offer:last-child .text h2{
+  @apply md:text-[2rem] md:-mt-4;
+}
+
+
+/* ================= ORDER SECTION ================= */
+
+.order {
+  @apply py-[3rem] px-0;
+}
+
+.order .container {
+  @apply p-[2rem];
+}
+
+/* Wrapper */
+.order .order__wrapper{
+  @apply grid ;
+  @apply grid-cols-1;    
+  @apply md:grid-cols-3;  
+}
+
+/* Card */
+.order .order__step__card{
+  @apply bg-midlight flex flex-col text-center overflow-hidden;
+}
+
+/* Main Image */
+.order .order__step__card .choose__img{
+  @apply block w-full pt-[3rem];
+}
+
+/* Info */
+.order .order__step__card .info{
+  @apply p-[2rem] flex flex-col gap-[1rem];
+}
+
+/* Title */
+.order .order__step__card .title__tab{
+  @apply flex flex-col gap-[1rem] items-center;
+}
+
+.order .order__step__card .title__tab img{
+  @apply object-contain max-w-[4rem];
+}
+
+.order .order__step__card .title__tab h2{
+  @apply text-[1rem] font-[600] tracking-[1px];
+}
+
+/* ================= ALTERNATE LAYOUT (Tablet & Desktop) ================= */
+
+@media (min-width: 768px) {
+  .order .order__step__card:nth-child(2) {
+    @apply flex-col-reverse;
+  }
+}
+
+
+/* ================= WIDGET SECTION ================= */
+
+.widget_container {
+ 
+}
+
+.widget_wrapper {
+  @apply max-w-[1200px] mx-auto flex flex-col gap-[2rem];
+}
+
+.widget_wrapper h1 {
+  @apply text-left text-[24px] font-[600] tracking-[0.2rem] text-black mt-4;
+}
+
+/* Image Grid */
+.widget_imgCont {
+  @apply grid gap-[1rem];
+  @apply grid-cols-2;    
+  @apply md:grid-cols-4; 
+}
+
+/* Image Card */
+.port_img {
+  @apply overflow-hidden;
+}
+
+.port_img img {
+  @apply w-full h-full object-cover transition-all duration-300 hover:scale-110;
+}
+
+
+
+
+.promo_container .promo_wrapper {
+  @apply p-[16px];
+}
+.promo_container .promo_wrapper h1 {
+  @apply text-black font-[600] text-[1.5rem] md:text-[2rem] leading-tight;
+}
+.promo_container .promo_wrapper P {
+  @apply mt-[1.5rem]
+        text-[#333333]
+}
+.promo_container .promo_wrapper .promo_textbox input {
+  @apply w-full py-[10px] px-4 border border-[#333333] rounded-full mt-4;
+}
+
+.promo_container .promo_wrapper .promo_socialsCont  {
+ @apply flex items-center gap-5 mt-4;
+}
+.promo_container .promo_wrapper .promo_socialsCont img {
+ @apply w-5 h-auto;
+}
+
+
+.contactUs_container .contactUs_wrapper {
+  @apply py-[1rem] px-[1rem];
+}
+.contactUs_container .contactUs_wrapper h1{
+  @apply text-black font-[600] text-[20px] md:text-[24px] lg:text-[28px] leading-tight;
+}
+.contactUs_container .contactUs_wrapper .contact_details_Container .details  {
+  @apply flex items-center gap-5 pt-5 ;
+}
+
+
+.contactUs_container .contactUs_wrapper .contact_details_Container .details span img {
+  @apply w-6.5 h-auto;
+}
+.contactUs_container .contactUs_wrapper .contact_details_Container .details span {
+  @apply text-[#b4b0b0] text-[14px] md:text-[18px] lg:text-[22px] leading-tight;
+}
+.contactUs_container .contactUs_wrapper .contact_details_Container .details .num + span{
+  @apply text-black text-[1.7rem] font-[500] lg:text-[28px] leading-tight
+          hover:text-primary transition-colors duration-300;
+}
+
+
+/* ================= FOOTER LAYOUT ================= */
+
+.footer {
+  @apply py-[3rem] px-[2rem] grid gap-[2rem];
+  @apply grid-cols-1; /* Mobile: stacked */
+}
+
+/* ================= TABLET ================= */
+@media (min-width: 768px) {
+  .footer {
+    @apply grid-cols-2; 
+  }
+
+
+  .widget_container {
+    @apply col-span-2 order-1;
+  }
+
+  .promo_container {
+    @apply col-span-1 order-2;
+  }
+
+  .contactUs_container {
+    @apply col-span-1 order-3;
+  }
+}
+
+/* ================= DESKTOP ================= */
+@media (min-width: 1024px) {
+  .footer {
+    @apply grid-cols-3; 
+  }
+
+  .widget_container {
+    @apply col-span-1 order-3;
+  }
+
+  .promo_container {
+    @apply col-span-1 order-1;
+  }
+
+  .contactUs_container {
+    @apply col-span-1 order-2;
+  }
+}
+  .map {
+    @apply p-[1rem];
+  }
+  .map img{
+    @apply w-full h-auto;
+  }
+
+.cop_res span {
+ @apply text-primary hover:text-black transition-colors duration-300;
+}
